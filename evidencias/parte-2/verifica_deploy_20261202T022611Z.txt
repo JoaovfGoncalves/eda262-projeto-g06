@@ -1,0 +1,22 @@
+== verifica.sh · Parte 2 · eda262-g06 · conta 216044982543 · região us-east-1 · 2026-12-02T02:26:12Z
+
+[PASSA] [0] nenhum Crawler; trusted (ano_eleicao,nr_turno,cd_cargo) e refined (ano_eleicao) em Parquet particionado
+[PASSA] [1] módulo lake + backend s3 com lock DynamoDB (eda262-g06-tflock) + workspace 'av2'
+[PASSA] [2] 19 recursos (5 buckets, 3 databases, 2 jobs, 4 papéis, workgroup, lock, 3 grupos de log): prefixo eda262-g06- e tags turma/grupo/projeto
+[PASSA] [3] trusted com 15 colunas (9 tipadas), grão e chave declarados; 2 tabelas raw; contrato da refined (descrição de 226 caracteres, dono 'Engenharia de Dados — grupo g06', toda coluna comentada)
+[PASSA] [4] grão respeitado na trusted Parquet: 407921 linhas = 407921 chaves distintas, 0 repetidas, 0 nulas
+[PASSA] [5] votos válidos do 2º turno batem com o TSE, voto a voto (2018 e 2022)
+[PASSA] [6] pergunta respondida na refined: 149 linhas, idêntica à da Parte 1; varreu 6028 bytes, meta 65536
+        cobrado 10 MB · US$ 0.00004768 · 780 ms
+[PASSA] [7] recorte na trusted particionada (ano_eleicao,nr_turno,cd_cargo): 12 linhas, varreu 114898 bytes, meta 262144
+[PASSA] [8] teto de 10485760 bytes (10.00 MB): raw morreu (CANCELLED), a pergunta passou com 6028 bytes (0.01 MB)
+        rodando o job trusted de novo, carga completa (~3 min)…
+[PASSA] [9] rodar de novo não duplicou: 407921 linhas, 1043293721 votos e 10 arquivos Parquet, antes e depois
+        backfill A: eleição de 2018 (~3 min)…
+        backfill B: 2022 / 2º turno / Presidente (~3 min)…
+[PASSA] [10] 2018: 5 arquivo(s) reescrito(s), todos em ano_eleicao=2018/; 5/5 dos outros intocados | 2022-t2-presidente: 1 arquivo(s) reescrito(s), todos em ano_eleicao=2022/nr_turno=2/cd_cargo=1/; 9/9 dos outros intocados | tabela com 407921 linhas e 1043293721 votos, como antes
+[PASSA] [11] Lake Formation por camada: painel lê a refined (1043293721 votos) e é recusado na trusted, na raw e no S3; analista lê trusted (407921 linhas) e refined, e é recusado na raw e no S3
+[PASSA] [12] DECISOES.md com grão, chave, partição, formato e custo; nenhum valor provisório no terraform.tfvars
+
+Resultado: 13 PASSA · 0 FALHA
+Evidência gravada em evidencias/parte-2/verifica_deploy_20261202T022611Z.txt

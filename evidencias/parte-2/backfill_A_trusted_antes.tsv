@@ -1,0 +1,4 @@
+votos_validos_zona/ano_eleicao=2022/cd_cargo=1/part-00000-ed314f9d-93e5-4dc5-99e4-107a50987d7c.c000.snappy.parquet	2026-12-02T01:53:49+00:00	776854
+votos_validos_zona/ano_eleicao=2022/cd_cargo=3/part-00000-ed314f9d-93e5-4dc5-99e4-107a50987d7c.c000.snappy.parquet	2026-12-02T01:53:50+00:00	630977
+votos_validos_zona/ano_eleicao=2022/cd_cargo=5/part-00001-ed314f9d-93e5-4dc5-99e4-107a50987d7c.c000.snappy.parquet	2026-12-02T01:53:49+00:00	563933
+votos_validos_zona_$folder$	2026-12-02T01:53:50+00:00	0

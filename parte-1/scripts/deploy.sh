@@ -9,6 +9,7 @@
 # ----------------------------------------------------------------------------
 set -euo pipefail
 PARTE1="$(cd "$(dirname "$0")/.." && pwd)"
+export PARTE=parte-1
 source "$PARTE1/../verificacao/lib_athena.sh"   # define REGIAO a partir do terraform.tfvars
 WORKSPACE="${WORKSPACE:-av1}"
 AUTO="${1:-}"

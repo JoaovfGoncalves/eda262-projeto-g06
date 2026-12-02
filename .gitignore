@@ -4,8 +4,11 @@
 *.tfstate.*
 *.tfplan
 crash.log
-# gerado pelo deploy a partir dos outputs do bootstrap
+# gerados pelo deploy (outputs do bootstrap; estado da conta de antes da stack: Lake Formation e grupos de log do Glue)
 parte-1/infra/backend.hcl
+parte-2/infra/backend.hcl
+parte-2/infra/lakeformation_antes.json
+parte-2/infra/glue_logs_antes.txt
 
 # ZIPs originais do TSE (centenas de MB); o que versionamos é o recorte em parte-1/dados/
 parte-1/dados/_download/

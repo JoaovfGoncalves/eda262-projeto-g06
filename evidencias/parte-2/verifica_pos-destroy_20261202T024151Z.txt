@@ -1,0 +1,14 @@
+== verifica.sh · Parte 2 · eda262-g06 · conta 216044982543 · região us-east-1 · 2026-12-02T02:41:52Z
+
+[PASSA] [P1] nenhum bucket eda262-g06-* na conta
+[PASSA] [P2] nenhum database eda262_g06_{raw,trusted,refined}
+[PASSA] [P3] workgroup eda262-g06-wg não existe
+[PASSA] [P4] tabela de lock eda262-g06-tflock não existe
+[PASSA] [P5] nenhum job Glue eda262-g06-*
+[PASSA] [P6] nenhum papel ou política IAM eda262-g06-*
+[PASSA] [P7] nenhum local eda262-g06-* registrado no Lake Formation
+[PASSA] [P9] nenhum grupo de log /aws-glue/jobs/eda262-g06/*
+[PASSA] [P8] nenhum recurso com as tags turma=eda262, grupo=g06
+
+Resultado: 9 PASSA · 0 FALHA
+Evidência gravada em evidencias/parte-2/verifica_pos-destroy_20261202T024151Z.txt

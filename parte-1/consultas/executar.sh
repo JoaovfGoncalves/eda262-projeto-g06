@@ -12,6 +12,7 @@
 # medir o varrimento completo de uma consulta que o nosso teto mataria.
 # ----------------------------------------------------------------------------
 set -euo pipefail
+export PARTE=parte-1
 source "$(cd "$(dirname "$0")/../.." && pwd)/verificacao/lib_athena.sh"
 
 [[ $# -ge 1 && -f "$1" ]] || { echo "uso: $0 <arquivo.sql> [--sem-teto]"; exit 1; }

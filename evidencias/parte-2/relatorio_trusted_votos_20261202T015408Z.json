@@ -1,0 +1,56 @@
+{
+  "job": "trusted_votos",
+  "quando_utc": "2026-12-02T01:53:54Z",
+  "chaves": [
+    "ano_eleicao",
+    "cd_cargo"
+  ],
+  "anos": [
+    2022
+  ],
+  "filtro": "nenhum",
+  "linhas_lidas_da_raw": {
+    "2022": 190888
+  },
+  "linhas_identicas_descartadas": 0,
+  "contagens": {
+    "rejeitadas_eleicao_nao_geral_ex_suplementar": 48,
+    "rejeitadas_voto_nao_valido": 5146
+  },
+  "votos_excluidos": {
+    "rejeitadas_eleicao_nao_geral_ex_suplementar": 262849,
+    "rejeitadas_voto_nao_valido": 569456
+  },
+  "linhas_somadas_no_grao": 0,
+  "conflitos_de_atributo_no_grao": 0,
+  "linhas_gravadas_neste_run": 185694,
+  "pastas_gravadas_neste_run": [
+    "ano_eleicao=2022/cd_cargo=1",
+    "ano_eleicao=2022/cd_cargo=3",
+    "ano_eleicao=2022/cd_cargo=5"
+  ],
+  "tabela": {
+    "linhas": 185694,
+    "chaves_distintas": 185694,
+    "soma_votos": 505115018,
+    "linhas_por_ano": {
+      "2022": 185694
+    },
+    "arquivos_parquet": 3,
+    "bytes_parquet": 1971764
+  },
+  "reconciliacao_presidente_2t": {
+    "2022-13": {
+      "trusted": 60345999,
+      "oficial": 60345999,
+      "diferenca": 0
+    },
+    "2022-22": {
+      "trusted": 58206354,
+      "oficial": 58206354,
+      "diferenca": 0
+    }
+  },
+  "reconciliacao_ok": true,
+  "ok": true
+}

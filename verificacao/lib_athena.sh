@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # ----------------------------------------------------------------------------
-# Funções compartilhadas por verifica.sh, parte-1/consultas/executar.sh e
-# parte-1/scripts/{deploy,destroy}.sh.
+# Funções compartilhadas por verifica.sh e pelos scripts de parte-1/ e parte-2/
+# (consultas/executar.sh, scripts/*.sh).
 # Dependências: aws CLI v2, jq, terraform, awk.
+#
+# PARTE escolhe a stack: parte-2 (padrão, a entrega atual) ou parte-1 (os
+# scripts de parte-1/ exportam PARTE=parte-1 antes de carregar este arquivo).
 # ----------------------------------------------------------------------------
 RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-INFRA="$RAIZ/parte-1/infra"
+PARTE="${PARTE:-parte-2}"
+[[ -d "$RAIZ/$PARTE/infra" ]] || { echo "PARTE inválida: '$PARTE' (esperado parte-1 ou parte-2)" >&2; return 1 2>/dev/null || exit 1; }
+INFRA="$RAIZ/$PARTE/infra"
 
 # Região: fonte única é o parte-1/infra/terraform.tfvars, o mesmo arquivo que
 # o Terraform usa. AWS_REGION/AWS_DEFAULT_REGION do terminal são IGNORADAS:
@@ -13,23 +18,43 @@ INFRA="$RAIZ/parte-1/infra"
 # os recursos numa região e o Terraform criá-los em outra.
 REGIAO=$(sed -nE 's/^[[:space:]]*regiao[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' "$INFRA/terraform.tfvars" 2>/dev/null | head -n 1 || true)
 REGIAO="${REGIAO:-us-east-1}"
+# Sufixo de conta nos buckets: também vem do terraform.tfvars, para o bootstrap
+# (stack separada, sem tfvars) criar o bucket de state com o mesmo padrão.
+SUFIXO=$(sed -nE 's/^[[:space:]]*sufixo_conta_nos_buckets[[:space:]]*=[[:space:]]*(true|false).*/\1/p' "$INFRA/terraform.tfvars" 2>/dev/null | head -n 1 || true)
+SUFIXO="${SUFIXO:-false}"
 # Toda chamada do AWS CLI feita depois deste ponto usa a mesma região,
 export AWS_REGION="$REGIAO" AWS_DEFAULT_REGION="$REGIAO"
-EVID="$RAIZ/evidencias"
+# Evidências: as da Parte 1 ficam na raiz de evidencias/ (como foram entregues);
+# as da Parte 2 em evidencias/parte-2/.
+if [[ "$PARTE" == "parte-1" ]]; then EVID="$RAIZ/evidencias"; else EVID="$RAIZ/evidencias/$PARTE"; fi
 GRUPO="g06"
 PREFIXO="eda262-$GRUPO"
 
 # Lê os outputs de contrato da stack (precisa de terraform init já feito em infra/).
+# Parte 1: um database (DB). Parte 2: um database por camada; DB = o da trusted,
+# usado como contexto padrão das consultas (que qualificam os nomes mesmo assim).
 carregar_saidas() {
   local j
   j=$(terraform -chdir="$INFRA" output -json 2>/dev/null) || return 1
   WG=$(jq -r '.workgroup_name.value // empty' <<<"$j")
-  DB=$(jq -r '.database_name.value // empty' <<<"$j")
+  DB_RAW=$(jq -r '.database_raw.value // empty' <<<"$j")
+  DB_TRUSTED=$(jq -r '.database_trusted.value // empty' <<<"$j")
+  DB_REFINED=$(jq -r '.database_refined.value // empty' <<<"$j")
+  DB=$(jq -r '.database_name.value // .database_trusted.value // empty' <<<"$j")
   TB_TRUSTED=$(jq -r '.tabela_trusted.value // empty' <<<"$j")
+  TB_REFINED=$(jq -r '.tabela_refined.value // empty' <<<"$j")
   BUCKET_RAW=$(jq -r '.bucket_raw.value // empty' <<<"$j")
   BUCKET_TRUSTED=$(jq -r '.bucket_trusted.value // empty' <<<"$j")
+  BUCKET_REFINED=$(jq -r '.bucket_refined.value // empty' <<<"$j")
   BUCKET_RES=$(jq -r '.bucket_resultados.value // empty' <<<"$j")
   TETO=$(jq -r '.teto_bytes.value // empty' <<<"$j")
+  JOB_TRUSTED=$(jq -r '.job_trusted.value // empty' <<<"$j")
+  JOB_REFINED=$(jq -r '.job_refined.value // empty' <<<"$j")
+  PAPEL_PAINEL=$(jq -r '.papel_painel.value // empty' <<<"$j")
+  PAPEL_ANALISTA=$(jq -r '.papel_analista.value // empty' <<<"$j")
+  META_PERGUNTA=$(jq -r '.meta_bytes_pergunta.value // empty' <<<"$j")
+  META_RECORTE=$(jq -r '.meta_bytes_recorte.value // empty' <<<"$j")
+  CHAVES_TRUSTED=$(jq -r '(.chaves_particao_trusted.value // []) | join(",")' <<<"$j")
   [[ -n "$WG" && -n "$DB" ]]
 }
 

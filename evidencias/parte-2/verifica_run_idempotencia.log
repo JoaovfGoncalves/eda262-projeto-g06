@@ -1,0 +1,88 @@
+
+>> eda262-g06-trusted  {"--ANOS":"todos","--FILTRO":"nenhum"}
+23:27:10  RUNNING
+23:27:31  RUNNING
+23:27:51  RUNNING
+23:28:12  RUNNING
+23:28:33  RUNNING
+23:28:54  RUNNING
+23:29:15  RUNNING
+23:29:36  RUNNING
+23:29:57  SUCCEEDED
+{
+  "job": "trusted_votos",
+  "quando_utc": "2026-12-02T02:29:41Z",
+  "chaves": [
+    "ano_eleicao",
+    "nr_turno",
+    "cd_cargo"
+  ],
+  "anos": [
+    2018,
+    2022
+  ],
+  "filtro": "nenhum",
+  "linhas_lidas_da_raw": {
+    "2018": 223833,
+    "2022": 190888
+  },
+  "linhas_identicas_descartadas": 0,
+  "contagens": {
+    "rejeitadas_eleicao_nao_geral_ex_suplementar": 1654,
+    "rejeitadas_voto_nao_valido": 5146
+  },
+  "votos_excluidos": {
+    "rejeitadas_eleicao_nao_geral_ex_suplementar": 1694548,
+    "rejeitadas_voto_nao_valido": 569456
+  },
+  "linhas_somadas_no_grao": 0,
+  "conflitos_de_atributo_no_grao": 0,
+  "linhas_gravadas_neste_run": 407921,
+  "pastas_gravadas_neste_run": [
+    "ano_eleicao=2018/nr_turno=1/cd_cargo=1",
+    "ano_eleicao=2018/nr_turno=1/cd_cargo=3",
+    "ano_eleicao=2018/nr_turno=1/cd_cargo=5",
+    "ano_eleicao=2018/nr_turno=2/cd_cargo=1",
+    "ano_eleicao=2018/nr_turno=2/cd_cargo=3",
+    "ano_eleicao=2022/nr_turno=1/cd_cargo=1",
+    "ano_eleicao=2022/nr_turno=1/cd_cargo=3",
+    "ano_eleicao=2022/nr_turno=1/cd_cargo=5",
+    "ano_eleicao=2022/nr_turno=2/cd_cargo=1",
+    "ano_eleicao=2022/nr_turno=2/cd_cargo=3"
+  ],
+  "tabela": {
+    "linhas": 407921,
+    "chaves_distintas": 407921,
+    "soma_votos": 1043293721,
+    "linhas_por_ano": {
+      "2018": 222227,
+      "2022": 185694
+    },
+    "arquivos_parquet": 10,
+    "bytes_parquet": 4539550
+  },
+  "reconciliacao_presidente_2t": {
+    "2018-17": {
+      "trusted": 57797847,
+      "oficial": 57797847,
+      "diferenca": 0
+    },
+    "2018-13": {
+      "trusted": 47040906,
+      "oficial": 47040906,
+      "diferenca": 0
+    },
+    "2022-13": {
+      "trusted": 60345999,
+      "oficial": 60345999,
+      "diferenca": 0
+    },
+    "2022-22": {
+      "trusted": 58206354,
+      "oficial": 58206354,
+      "diferenca": 0
+    }
+  },
+  "reconciliacao_ok": true,
+  "ok": true
+}(guardado em evidencias/parte-2/relatorio_trusted_votos_20261202T022957Z.json)

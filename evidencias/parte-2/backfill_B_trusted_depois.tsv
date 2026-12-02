@@ -1,0 +1,11 @@
+votos_validos_zona/ano_eleicao=2018/nr_turno=1/cd_cargo=1/part-00000-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:56+00:00	732581
+votos_validos_zona/ano_eleicao=2018/nr_turno=1/cd_cargo=3/part-00002-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:56+00:00	532249
+votos_validos_zona/ano_eleicao=2018/nr_turno=1/cd_cargo=5/part-00000-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:57+00:00	877566
+votos_validos_zona/ano_eleicao=2018/nr_turno=2/cd_cargo=1/part-00002-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:57+00:00	195876
+votos_validos_zona/ano_eleicao=2018/nr_turno=2/cd_cargo=3/part-00000-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:57+00:00	118642
+votos_validos_zona/ano_eleicao=2022/nr_turno=1/cd_cargo=1/part-00000-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:57+00:00	650831
+votos_validos_zona/ano_eleicao=2022/nr_turno=1/cd_cargo=3/part-00002-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:57+00:00	568269
+votos_validos_zona/ano_eleicao=2022/nr_turno=1/cd_cargo=5/part-00000-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:58+00:00	563530
+votos_validos_zona/ano_eleicao=2022/nr_turno=2/cd_cargo=1/part-00000-b0e1287d-ace1-4444-9a1f-b4f16a076f6f.c000.snappy.parquet	2026-12-02T02:15:27+00:00	198060
+votos_validos_zona/ano_eleicao=2022/nr_turno=2/cd_cargo=3/part-00001-8d469051-0201-44d3-bffe-4b9573d90394.c000.snappy.parquet	2026-12-02T02:03:56+00:00	101946
+votos_validos_zona/ano_eleicao=2022/nr_turno=2_$folder$	2026-12-02T02:15:27+00:00	0

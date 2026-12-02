@@ -1,0 +1,22 @@
+{
+  "job": "refined_votos",
+  "quando_utc": "2026-12-02T01:54:59Z",
+  "anos": "2022",
+  "linhas_gravadas_neste_run": 287,
+  "anos_gravados_neste_run": [
+    2022
+  ],
+  "tabela": {
+    "linhas": 287,
+    "chaves_distintas": 287,
+    "arquivos_parquet": 1,
+    "bytes_parquet": 4569,
+    "soma_votos_por_ano": {
+      "2022": 505115018
+    }
+  },
+  "soma_votos_trusted_por_ano": {
+    "2022": 505115018
+  },
+  "ok": true
+}
