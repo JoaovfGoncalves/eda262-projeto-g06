@@ -118,7 +118,7 @@ Em bytes guardados, o TSV com gzip seria menor que o Parquet. Mas o gzip obriga 
 
 **Por que o teto caiu de 111 MiB para 10 MiB.** Na Parte 1 o piso do intervalo útil era a trusted em TSV (39,4 MB). Na Parte 2 a maior consulta legítima varre 2,6 MB, e 10 MiB é o menor teto que o Terraform aceita (a validação exige ≥ 10 MiB, o mínimo cobrado). A varredura larga da raw continua morrendo, e agora é cancelada aos 10 MB, cobrada US$ 0,00004768, em vez de 111 MB e US$ 0,00052929 na Parte 1.
 
-**A mesma pergunta em cada camada (resultado idêntico, `cmp`).**
+**A mesma pergunta em cada camada.** Na trusted TSV da Parte 1, na trusted Parquet e na refined, o resultado é idêntico (`cmp`, 149 linhas). Na raw, a consulta 03 não reproduz a resposta: é o recorte da consulta 02, aproximado de propósito. O que ela mede é a varredura, porque o CSV sem partição obriga qualquer consulta a ler as duas tabelas inteiras.
 
 | Onde a pergunta é lida | Consulta | Bytes varridos | MB cobrados | US$ |
 |---|---|---|---|---|
@@ -128,7 +128,7 @@ Em bytes guardados, o TSV com gzip seria menor que o Parquet. Mas o gzip obriga 
 | trusted Parquet | 05 | 1.319.697 | 10 (mínimo) | 0,00004768 |
 | **refined Parquet** | **01** | **6.028** | **10 (mínimo)** | **0,00004768** |
 
-Da raw para a refined, a pergunta passou a ler **32.277× menos bytes**. Em dólar, a queda fica escondida pelo mínimo de 10 MB: US$ 0,00018120 → US$ 0,00004768 (3,8×) em relação à Parte 1.
+Na refined, a pergunta lê **32.276× menos bytes** do que a varredura da raw (194.561.331 ÷ 6.028). Em dólar, a queda fica escondida pelo mínimo de 10 MB: US$ 0,00018120 → US$ 0,00004768 (3,8×) em relação à Parte 1.
 
 **Recorte do 2º turno (consulta 02), Parte 1 → Parte 2:** 39.389.814 B → **114.898 B** (343× menos).
 
